@@ -1,0 +1,43 @@
+{
+  "name": "aa-skills",
+  "owner": {
+    "name": "Aaron Kable"
+  },
+  "plugins": [
+    {
+      "name": "django-esi",
+      "source": "./plugins/django-esi",
+      "description": "How to use django-esi to call EVE Online's ESI API and acquire EVE SSO tokens from an AllianceAuth plugin app."
+    },
+    {
+      "name": "django-sde",
+      "source": "./plugins/django-sde",
+      "description": "How to use django-eve-sde's Django models for EVE Online static data (systems, types, blueprints, dogma, and more) in an AllianceAuth or plain Django project."
+    },
+    {
+      "name": "allianceauth-app-dev",
+      "source": "./plugins/allianceauth-app-dev",
+      "description": "How to scaffold a new AllianceAuth plugin app and wire it into the framework via url/menu/dashboard/app-announcement hooks and its base template conventions."
+    },
+    {
+      "name": "allianceauth-eve-models",
+      "source": "./plugins/allianceauth-eve-models",
+      "description": "How to work with AllianceAuth's EveCharacter/EveCorporationInfo/EveAllianceInfo data model, main character, character ownership, and the evelinks URL helpers."
+    },
+    {
+      "name": "allianceauth-permissions",
+      "source": "./plugins/allianceauth-permissions",
+      "description": "How to gate AllianceAuth app access and features with Django permissions, states, and groups."
+    },
+    {
+      "name": "allianceauth-tasks",
+      "source": "./plugins/allianceauth-tasks",
+      "description": "How to write Celery background and periodic tasks the AllianceAuth way."
+    },
+    {
+      "name": "allianceauth-testing",
+      "source": "./plugins/allianceauth-testing",
+      "description": "How to write AllianceAuth app tests using AuthUtils and NoSocketsTestCase."
+    }
+  ]
+}

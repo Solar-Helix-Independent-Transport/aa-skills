@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-permissions",
+  "description": "How to gate AllianceAuth apps with permissions, states, and groups.",
+  "version": "1.0.0"
+}

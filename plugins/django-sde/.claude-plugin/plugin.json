@@ -1,0 +1,5 @@
+{
+  "name": "django-sde",
+  "description": "How to use django-eve-sde's Django models for EVE Online static data.",
+  "version": "1.0.0"
+}

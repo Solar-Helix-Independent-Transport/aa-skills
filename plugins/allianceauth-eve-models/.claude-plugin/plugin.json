@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-eve-models",
+  "description": "How to work with AllianceAuth's core EVE character/corp/alliance data model, main character, and character ownership.",
+  "version": "1.0.0"
+}
