@@ -22,6 +22,26 @@ helper (an `ESIClientProvider`, a `UrlHook`, `@shared_task`, a `Meta.permissions
 /plugin install allianceauth-testing@aa-skills
 ```
 
+### Manual install from a local git clone
+
+If you'd rather not point `/plugin marketplace add` at a hosted URL — no
+network access to the remote, a private fork, or you just want to track a
+local checkout — clone the repo and add it by path instead. `/plugin
+marketplace add` accepts a local directory (containing `.claude-plugin/marketplace.json`)
+exactly the same way it accepts a git URL or `owner/repo` shorthand:
+
+```
+git clone <this-repo-url> aa-skills
+/plugin marketplace add ./aa-skills
+/plugin install django-esi@aa-skills
+# ...and any other plugins from the list above
+```
+
+To pick up new commits later, `git pull` inside the clone, then re-run
+`/plugin marketplace add ./aa-skills` (or use `/plugin marketplace update
+aa-skills` if your Claude Code version supports it) to refresh the installed
+plugins from the updated local files.
+
 ## Contents
 
 | Plugin | Covers |
