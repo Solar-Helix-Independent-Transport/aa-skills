@@ -11,6 +11,13 @@ helper (an `ESIClientProvider`, a `UrlHook`, `@shared_task`, a `Meta.permissions
 
 ## Install
 
+Claude Code doesn't have a single command that installs every plugin from a
+marketplace at once — `/plugin install` only takes one `<plugin>@<marketplace>`
+at a time, and there's no `settings.json` option that auto-installs a
+marketplace's plugins either. To get all seven skills, add the marketplace
+once, then run each install line below (paste them one at a time — they're
+listed together here just so you have the full set to copy from):
+
 ```
 /plugin marketplace add <this-repo-url-or-owner/repo>
 /plugin install django-esi@aa-skills
@@ -21,6 +28,16 @@ helper (an `ESIClientProvider`, a `UrlHook`, `@shared_task`, a `Meta.permissions
 /plugin install allianceauth-tasks@aa-skills
 /plugin install allianceauth-testing@aa-skills
 ```
+
+If you'd rather not run seven separate commands, run `/plugin marketplace add
+<this-repo-url-or-owner/repo>` and then just `/plugin` — that opens an
+interactive picker with a **Discover** tab listing every plugin in every
+added marketplace, where you can select and install each one from a menu
+instead of typing each command by hand. It's still one install per plugin
+under the hood, just without you having to type or paste each line.
+
+Only want a subset? Skip the lines (or menu entries) for plugins you don't
+need — see the [Contents](#contents) table below for what each one covers.
 
 ### Manual install from a local git clone
 
