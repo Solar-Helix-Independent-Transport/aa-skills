@@ -19,7 +19,7 @@ once, then run each install line below (paste them one at a time — they're
 listed together here just so you have the full set to copy from):
 
 ```
-/plugin marketplace add <this-repo-url-or-owner/repo>
+/plugin marketplace add Solar-Helix-Independent-Transport/aa-skills
 /plugin install django-esi@aa-skills
 /plugin install django-sde@aa-skills
 /plugin install allianceauth-app-dev@aa-skills
@@ -30,7 +30,7 @@ listed together here just so you have the full set to copy from):
 ```
 
 If you'd rather not run seven separate commands, run `/plugin marketplace add
-<this-repo-url-or-owner/repo>` and then just `/plugin` — that opens an
+Solar-Helix-Independent-Transport/aa-skills` and then just `/plugin` — that opens an
 interactive picker with a **Discover** tab listing every plugin in every
 added marketplace, where you can select and install each one from a menu
 instead of typing each command by hand. It's still one install per plugin
@@ -48,7 +48,7 @@ marketplace add` accepts a local directory (containing `.claude-plugin/marketpla
 exactly the same way it accepts a git URL or `owner/repo` shorthand:
 
 ```
-git clone <this-repo-url> aa-skills
+git clone git@github.com:Solar-Helix-Independent-Transport/aa-skills.git
 /plugin marketplace add ./aa-skills
 /plugin install django-esi@aa-skills
 # ...and any other plugins from the list above
