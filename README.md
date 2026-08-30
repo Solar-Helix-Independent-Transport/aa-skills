@@ -2,7 +2,7 @@
 
 A Claude Code plugin marketplace of skills for developing on the [AllianceAuth](https://gitlab.com/allianceauth/allianceauth)
 ecosystem: the core AllianceAuth framework, [django-esi](https://gitlab.com/allianceauth/django-esi) (EVE Online ESI
-API client), and [django-eve-sde](https://gitlab.com/allianceauth/django-eve-sde) (Django models generated from EVE
+API client), and [django-eve-sde](https://github.com/Solar-Helix-Independent-Transport/django-eveonline-sde) (Django models generated from EVE
 Online's Static Data Export).
 
 Each skill teaches Claude the conventions, gotchas, and real APIs of one part of the ecosystem, sourced directly
