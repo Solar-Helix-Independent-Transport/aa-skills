@@ -31,11 +31,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `notify`, `get_redis_client` locks and `ItemCounter`, django-solo
   admin-editable configuration, server-side `DataTablesView`, and
   `StartupCommand`.
+- **`allianceauth-smart-filters`** — Writing smart filters for Secure Groups and
+  Auth Reports through the `secure_group_filters` hook, based on corptools'
+  filter framework. Covers the shared contract (`audit_filter`,
+  `process_filter`, `process_field`), copyable base classes, bulk evaluation,
+  no-data handling, character scoping, message escaping, admin and catalog
+  registration, report-only fields, migrating legacy filters, and testing.
 
 ### Changed
 
 - **`django-esi` 1.1.0** — `__init__.py` metadata uses `__title__`/`__url__`
-  (matching `allianceauth-packaging`); related-skills links.
+  (matching `allianceauth-packaging`); POST endpoints never return an `etag`,
+  whatever the spec says; related-skills links.
 - **`allianceauth-eve-models` 1.1.0** — main-character lookups point to the
   `None`-safe `framework.api` helpers; related-skills links.
 - **`allianceauth-testing` 1.1.0** — running tests describes a plugin's
@@ -44,12 +51,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   config defer to `allianceauth-framework-helpers`; related-skills links.
 - **`allianceauth-tasks` 1.1.0** — when to use `QueueOnce`, a Redis lock, or a
   cache cooldown; related-skills links.
-- **`allianceauth-smart-filters`** — Writing smart filters for Secure Groups and
-  Auth Reports through the `secure_group_filters` hook, based on corptools'
-  filter framework. Covers the shared contract (`audit_filter`,
-  `process_filter`, `process_field`), copyable base classes, bulk evaluation,
-  no-data handling, character scoping, message escaping, admin and catalog
-  registration, report-only fields, migrating legacy filters, and testing.
 
 ## [1.0.0] - 2026-08-30
 
@@ -91,5 +92,6 @@ Every skill is sourced directly from the corresponding library's own code
 and docs, plus patterns cross-validated across real, independently-written
 production AllianceAuth plugin apps — not from general training knowledge.
 
-[Unreleased]: https://github.com/Solar-Helix-Independent-Transport/aa-skills/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Solar-Helix-Independent-Transport/aa-skills/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/Solar-Helix-Independent-Transport/aa-skills/releases/tag/v2.0.0
 [1.0.0]: https://github.com/Solar-Helix-Independent-Transport/aa-skills/releases/tag/v1.0.0
