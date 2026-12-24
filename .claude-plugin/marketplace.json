@@ -38,6 +38,11 @@
       "name": "allianceauth-testing",
       "source": "./plugins/allianceauth-testing",
       "description": "How to write AllianceAuth app tests using AuthUtils and NoSocketsTestCase."
+    },
+    {
+      "name": "allianceauth-discordbot",
+      "source": "./plugins/allianceauth-discordbot",
+      "description": "How to extend allianceauth-discordbot from an AllianceAuth plugin app: registering cogs via discord_cogs_hook, slash commands and autocompletes, auth/permission checks, and sending Discord messages from Celery tasks."
     }
   ]
 }
