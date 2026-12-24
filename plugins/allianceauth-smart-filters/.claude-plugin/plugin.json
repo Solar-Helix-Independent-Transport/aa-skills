@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-smart-filters",
+  "description": "How to write smart filters in an AllianceAuth app that work in both Secure Groups and Auth Reports: the secure_group_filters hook, bulk audit_filter checks, no-data handling, character scoping, and safe messages.",
+  "version": "1.0.0"
+}

@@ -28,6 +28,7 @@ listed together here just so you have the full set to copy from):
 /plugin install allianceauth-tasks@aa-skills
 /plugin install allianceauth-testing@aa-skills
 /plugin install allianceauth-discordbot@aa-skills
+/plugin install allianceauth-smart-filters@aa-skills
 ```
 
 If you'd rather not run one command per plugin, run `/plugin marketplace add
@@ -72,5 +73,6 @@ plugins from the updated local files.
 | [`allianceauth-tasks`](plugins/allianceauth-tasks/SKILL.md) | Writing Celery background and periodic tasks the AllianceAuth way. |
 | [`allianceauth-testing`](plugins/allianceauth-testing/SKILL.md) | Writing AllianceAuth app tests with `AuthUtils` and `NoSocketsTestCase`. |
 | [`allianceauth-discordbot`](plugins/allianceauth-discordbot/SKILL.md) | Extending allianceauth-discordbot: cogs via `discord_cogs_hook`, slash commands, auth/permission checks, and sending Discord messages from tasks. |
+| [`allianceauth-smart-filters`](plugins/allianceauth-smart-filters/SKILL.md) | Writing smart filters that work in both Secure Groups and Auth Reports: bulk checks, no-data handling, character scoping, registration, and testing. |
 
 Each plugin is a single `SKILL.md` — no bundled scripts or assets, just a focused reference document.

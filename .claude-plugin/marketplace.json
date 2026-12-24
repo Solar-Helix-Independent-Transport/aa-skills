@@ -43,6 +43,11 @@
       "name": "allianceauth-discordbot",
       "source": "./plugins/allianceauth-discordbot",
       "description": "How to extend allianceauth-discordbot from an AllianceAuth plugin app: registering cogs via discord_cogs_hook, slash commands and autocompletes, auth/permission checks, and sending Discord messages from Celery tasks."
+    },
+    {
+      "name": "allianceauth-smart-filters",
+      "source": "./plugins/allianceauth-smart-filters",
+      "description": "How to write smart filters in an AllianceAuth app for Secure Groups and Auth Reports: the secure_group_filters hook, bulk audit_filter checks, no-data handling, character scoping, and testing."
     }
   ]
 }
