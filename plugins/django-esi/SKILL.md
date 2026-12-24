@@ -260,3 +260,5 @@ timeouts, whether responses are cached at all — has a sane default in
   entirely because `_extract_token_param()` only inspects the `token=` kwarg,
   not a token already assigned on the operation object:
   `op = esi.client.Tag.OperationId(...); op.token = token; op.result()`.
+- Esi will never return an `etag` in it's headers for a post endpoint 
+  regardless of what the spec says. 
