@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-discordbot",
+  "description": "How to extend allianceauth-discordbot from an AllianceAuth plugin app: cogs via discord_cogs_hook, slash commands, auth/permission checks, and queuing Discord messages from Celery tasks.",
+  "version": "1.0.0"
+}

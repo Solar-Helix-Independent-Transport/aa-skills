@@ -14,7 +14,7 @@ helper (an `ESIClientProvider`, a `UrlHook`, `@shared_task`, a `Meta.permissions
 Claude Code doesn't have a single command that installs every plugin from a
 marketplace at once — `/plugin install` only takes one `<plugin>@<marketplace>`
 at a time, and there's no `settings.json` option that auto-installs a
-marketplace's plugins either. To get all seven skills, add the marketplace
+marketplace's plugins either. To get every skill, add the marketplace
 once, then run each install line below (paste them one at a time — they're
 listed together here just so you have the full set to copy from):
 
@@ -27,9 +27,10 @@ listed together here just so you have the full set to copy from):
 /plugin install allianceauth-permissions@aa-skills
 /plugin install allianceauth-tasks@aa-skills
 /plugin install allianceauth-testing@aa-skills
+/plugin install allianceauth-discordbot@aa-skills
 ```
 
-If you'd rather not run seven separate commands, run `/plugin marketplace add
+If you'd rather not run one command per plugin, run `/plugin marketplace add
 Solar-Helix-Independent-Transport/aa-skills` and then just `/plugin` — that opens an
 interactive picker with a **Discover** tab listing every plugin in every
 added marketplace, where you can select and install each one from a menu
@@ -70,5 +71,6 @@ plugins from the updated local files.
 | [`allianceauth-permissions`](plugins/allianceauth-permissions/SKILL.md) | Gating AllianceAuth app access and features with Django permissions, states, and groups. |
 | [`allianceauth-tasks`](plugins/allianceauth-tasks/SKILL.md) | Writing Celery background and periodic tasks the AllianceAuth way. |
 | [`allianceauth-testing`](plugins/allianceauth-testing/SKILL.md) | Writing AllianceAuth app tests with `AuthUtils` and `NoSocketsTestCase`. |
+| [`allianceauth-discordbot`](plugins/allianceauth-discordbot/SKILL.md) | Extending allianceauth-discordbot: cogs via `discord_cogs_hook`, slash commands, auth/permission checks, and sending Discord messages from tasks. |
 
 Each plugin is a single `SKILL.md` — no bundled scripts or assets, just a focused reference document.

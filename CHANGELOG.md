@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`allianceauth-discordbot`** — Best practice for extending allianceauth-discordbot
+  (py-cord) with features, queries, and interactivity, scoped against AA's
+  Discord service / discord-multiverse. Covers cog registration via
+  `discord_cogs_hook`, slash and context-menu commands, auth-user lookup and
+  permission decorators, replies and long output, import-guarded
+  `send_message`, views/files and `run_task_function`, the async ORM,
+  packaging/site setup, and testing.
+
 ## [1.0.0] - 2026-08-30
 
 ### Added
