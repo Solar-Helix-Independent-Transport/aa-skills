@@ -3,7 +3,7 @@
 All notable changes to this marketplace and its plugins are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-24
 
 ### Added
 
@@ -44,6 +44,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   config defer to `allianceauth-framework-helpers`; related-skills links.
 - **`allianceauth-tasks` 1.1.0** — when to use `QueueOnce`, a Redis lock, or a
   cache cooldown; related-skills links.
+- **`allianceauth-smart-filters`** — Writing smart filters for Secure Groups and
+  Auth Reports through the `secure_group_filters` hook, based on corptools'
+  filter framework. Covers the shared contract (`audit_filter`,
+  `process_filter`, `process_field`), copyable base classes, bulk evaluation,
+  no-data handling, character scoping, message escaping, admin and catalog
+  registration, report-only fields, migrating legacy filters, and testing.
 
 ## [1.0.0] - 2026-08-30
 

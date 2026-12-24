@@ -58,6 +58,11 @@
       "name": "allianceauth-framework-helpers",
       "source": "./plugins/allianceauth-framework-helpers",
       "description": "AllianceAuth's ready-made helpers for community apps: framework.api user and character lookups, in-Auth notifications, Redis access and counters, django-solo admin configuration, server-side DataTables, and startup detection."
+    },
+    {
+      "name": "allianceauth-smart-filters",
+      "source": "./plugins/allianceauth-smart-filters",
+      "description": "How to write smart filters in an AllianceAuth app for Secure Groups and Auth Reports: the secure_group_filters hook, bulk audit_filter checks, no-data handling, character scoping, and testing."
     }
   ]
 }

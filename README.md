@@ -31,6 +31,7 @@ listed together here just so you have the full set to copy from):
 /plugin install allianceauth-packaging@aa-skills
 /plugin install allianceauth-react@aa-skills
 /plugin install allianceauth-framework-helpers@aa-skills
+/plugin install allianceauth-smart-filters@aa-skills
 ```
 
 If you'd rather not run one command per plugin, run `/plugin marketplace add
@@ -78,5 +79,6 @@ plugins from the updated local files.
 | [`allianceauth-packaging`](plugins/allianceauth-packaging/SKILL.md) | The infrastructure around an AA plugin's code: flit `pyproject.toml`, testauth/tox test harness, pre-commit/lint config, releases, and CI/PyPI publishing on GitHub Actions or GitLab CI. |
 | [`allianceauth-react`](plugins/allianceauth-react/SKILL.md) | React + TypeScript apps inside AA plugins for rich client-side pages (Django templates stay the default): committed Vite builds, manifest loading, typed ninja API client, lint/test, CI checks. |
 | [`allianceauth-framework-helpers`](plugins/allianceauth-framework-helpers/SKILL.md) | AA's ready-made helpers: `framework.api` user/character lookups, `notify`, `get_redis_client`/`ItemCounter`, django-solo configuration, `DataTablesView`, and `StartupCommand`. |
+| [`allianceauth-smart-filters`](plugins/allianceauth-smart-filters/SKILL.md) | Writing smart filters that work in both Secure Groups and Auth Reports: bulk checks, no-data handling, character scoping, registration, and testing. |
 
 Each plugin is a single `SKILL.md` — no bundled scripts or assets, just a focused reference document.
