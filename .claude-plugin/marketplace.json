@@ -63,6 +63,11 @@
       "name": "allianceauth-smart-filters",
       "source": "./plugins/allianceauth-smart-filters",
       "description": "How to write smart filters in an AllianceAuth app for Secure Groups and Auth Reports: the secure_group_filters hook, bulk audit_filter checks, no-data handling, character scoping, and testing."
+    },
+    {
+      "name": "allianceauth-code-quality",
+      "source": "./plugins/allianceauth-code-quality",
+      "description": "The polish and review pass for AllianceAuth app code: backwards-compatible lazy imports with __lazy_modules__, type hints everywhere (including Celery tasks via celery-types), IDE support, memory/performance habits, and Django ORM optimizations."
     }
   ]
 }

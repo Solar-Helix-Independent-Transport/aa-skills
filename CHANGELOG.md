@@ -3,6 +3,24 @@
 All notable changes to this marketplace and its plugins are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **`allianceauth-code-quality`** — The polish and review pass for AA app
+  code: backwards-compatible lazy imports with `__lazy_modules__` (PEP 810),
+  type hints everywhere with `TYPE_CHECKING` imports and quoted annotations,
+  the celery-types snippet for typing bound tasks, modern typing syntax, typed
+  managers and stub packages for IDE support, memory/performance habits,
+  Django optimizations (query count, row volume, writes, indexes, caching),
+  and a review checklist.
+
+### Changed
+
+- **`allianceauth-tasks`** (1.1.1) — Task examples are fully type-hinted
+  (`self: "Task"` with the celery-types snippet) and cross-reference
+  `allianceauth-code-quality`.
+
 ## [2.0.0] - 2026-12-24
 
 ### Added

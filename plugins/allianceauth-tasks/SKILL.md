@@ -13,6 +13,7 @@ site's Celery monitoring and logs regardless of which app they came from.
 Related skills:
 - distributed locks and cross-worker counters on Redis: `allianceauth-framework-helpers`
 - ESI calls, their error limit and `rate_limited_task`: `django-esi`
+- type-hinting tasks (`self: "Task"`, celery-types) and lazy imports: `allianceauth-code-quality`
 
 ## 1. Structuring a Celery task
 
@@ -36,7 +37,7 @@ from allianceauth.services.hooks import get_extension_logger
 logger = get_extension_logger(__name__)
 
 @shared_task
-def example():
+def example() -> None:
     logger.info('example task started')
 ```
 
@@ -65,17 +66,32 @@ in the task and pushes the actual work onto the model, exactly per the FAQ's
 
 ```python
 # yourapp/tasks.py
+__lazy_modules__ = ["celery"]
+
+from typing import TYPE_CHECKING
+
 from celery import shared_task
 
 from allianceauth.services.hooks import get_extension_logger
 
 from .models import ImportJob
 
+if TYPE_CHECKING:
+    from celery import Task
+
+    # https://github.com/sbdchd/celery-types
+    classes = [
+        Task,
+    ]
+
+    for cls in classes:
+        setattr(cls, "__class_getitem__", classmethod(lambda cls, *args, **kwargs: cls))
+
 logger = get_extension_logger(__name__)
 
 
 @shared_task(bind=True)
-def run_import(self, job_pk: int) -> None:
+def run_import(self: "Task", job_pk: int) -> None:
     """Run an import job, retrying on failure."""
     job = ImportJob.objects.get(pk=job_pk)
     logger.info("Starting import job %s for user %s", job_pk, job.user)
@@ -181,7 +197,7 @@ from allianceauth.crontab.utils import offset_cron
 class Command(BaseCommand):
     help = "Install or update yourapp's periodic task in django-celery-beat"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         # same offset system Option A uses via 'apply_offset': True
         offset = offset_cron(crontab(minute='0', hour='*/6'))
 
@@ -225,7 +241,7 @@ from yourapp.tasks import update_all
 class Command(BaseCommand):
     help = "Run yourapp's update_all task immediately, in-process"
 
-    def handle(self, *args, **options):
+    def handle(self, *args, **options) -> None:
         update_all()
 ```
 
@@ -264,8 +280,9 @@ def _cooldown_key(url: str) -> str:
     return f"yourapp-cooldown-{hashlib.sha256(url.encode()).hexdigest()}"
 
 
+# "Task" comes from the TYPE_CHECKING block shown in section 2
 @shared_task(bind=True, max_retries=None)
-def send_webhook(self, url: str, payload: dict) -> None:
+def send_webhook(self: "Task", url: str, payload: dict) -> None:
     """POST to an external webhook, respecting its own rate limit."""
     cooldown = cache.get(_cooldown_key(url))
     if cooldown:
