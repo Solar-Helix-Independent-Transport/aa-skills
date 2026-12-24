@@ -43,6 +43,21 @@
       "name": "allianceauth-discordbot",
       "source": "./plugins/allianceauth-discordbot",
       "description": "How to extend allianceauth-discordbot from an AllianceAuth plugin app: registering cogs via discord_cogs_hook, slash commands and autocompletes, auth/permission checks, and sending Discord messages from Celery tasks."
+    },
+    {
+      "name": "allianceauth-packaging",
+      "source": "./plugins/allianceauth-packaging",
+      "description": "The infrastructure around an AllianceAuth plugin's code: flit pyproject.toml, the testauth/runtests/tox test harness, pre-commit and lint config, release checklist, and CI with PyPI publishing on GitHub Actions or GitLab CI."
+    },
+    {
+      "name": "allianceauth-react",
+      "source": "./plugins/allianceauth-react",
+      "description": "How to add a Vite + React + TypeScript app to an AllianceAuth plugin for pages that need rich client-side interactivity beyond Django templates: committed builds, manifest loading from Django, a typed ninja API client, lint/test, and CI checks."
+    },
+    {
+      "name": "allianceauth-framework-helpers",
+      "source": "./plugins/allianceauth-framework-helpers",
+      "description": "AllianceAuth's ready-made helpers for community apps: framework.api user and character lookups, in-Auth notifications, Redis access and counters, django-solo admin configuration, server-side DataTables, and startup detection."
     }
   ]
 }

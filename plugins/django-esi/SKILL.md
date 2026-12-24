@@ -10,6 +10,10 @@ writing raw `requests` calls against `esi.evetech.net` instead reinvents all of
 that badly and is a common source of bugs (error-limit bans, stale caches, silent
 scope failures). Reach for it any time an app needs live data from EVE Online.
 
+Related skills:
+- the `__init__.py` metadata and pinning `django-esi` in `pyproject.toml`: `allianceauth-packaging`
+- Celery tasks, QueueOnce and periodic schedules around ESI calls: `allianceauth-tasks`
+
 ## 1. Set up a client provider (once per app)
 
 Convention: declare identifying constants in the app's `__init__.py`, then build
@@ -19,22 +23,22 @@ one module-level `ESIClientProvider` in a `providers.py`:
 # yourapp/__init__.py
 __version__ = "1.0.0"
 __esi_compatibility_date__ = "2025-11-06"  # see https://esi.evetech.net/meta/compatibility-dates
-__app_name_verbose__ = "Your App Name"
-__github_url__ = "https://github.com/you/yourapp"
+__title__ = "Your App"
+__url__ = "https://github.com/you/aa-yourapp"
 ```
 
 ```python
 # yourapp/providers.py
 from esi.openapi_clients import ESIClientProvider
 from yourapp import (
-    __esi_compatibility_date__, __app_name_verbose__, __github_url__, __version__,
+    __esi_compatibility_date__, __title__, __url__, __version__,
 )
 
 esi = ESIClientProvider(
     compatibility_date=__esi_compatibility_date__,
-    ua_appname=__app_name_verbose__,
+    ua_appname=__title__,
     ua_version=__version__,
-    ua_url=__github_url__,
+    ua_url=__url__,
     operations=[
         "GetCharactersCharacterIdLocation",
         "GetCorporationsCorporationIdAlliancehistory",

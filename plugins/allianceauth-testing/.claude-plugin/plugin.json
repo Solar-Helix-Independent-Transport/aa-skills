@@ -1,5 +1,5 @@
 {
   "name": "allianceauth-testing",
   "description": "How to write AllianceAuth app tests with AuthUtils and NoSocketsTestCase.",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

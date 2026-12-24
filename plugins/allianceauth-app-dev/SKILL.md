@@ -14,6 +14,12 @@ app silently fails: the app can be perfectly valid Django, pass migrations, and
 still never show up in the nav or answer any URL, because nothing told the hook
 registry about it. Everything below exists to avoid that failure mode.
 
+Related skills:
+- `pyproject.toml`, the `testauth/` test project, lint and CI: `allianceauth-packaging`
+- user/character lookups, `notify`, Redis, django-solo config, `DataTablesView`:
+  `allianceauth-framework-helpers`
+- a React + TypeScript app for pages templates can't handle: `allianceauth-react`
+
 ## 1. The mental model
 
 - `allianceauth.hooks.register(name, fn=None)` — decorator (or plain call) that
@@ -100,7 +106,9 @@ file everywhere else in the app — views, models, tasks, `auth_hooks.py` —
 rather than scattering `getattr(settings, ...)` calls at each point of use.
 This makes an app's entire configuration surface discoverable, and
 documentable, by reading one file. It's close to universal across
-third-party AA apps.
+third-party AA apps. Configuration that admins change at runtime in the Django
+admin (especially anything referencing other models) belongs in a django-solo
+singleton instead; see `allianceauth-framework-helpers`.
 
 The same file is also the conventional home for a small helper wrapping
 Django's own `django.apps.apps.is_installed(app_name)` — `apps.is_installed()`
@@ -531,11 +539,9 @@ the download and risks a version mismatch with the copy AA already loaded —
 use the bundle. The full bundle list is browsable under
 `allianceauth/templates/bundles/` in AA core.
 
-For server-side-driven tables specifically, `allianceauth.framework.datatables.DataTablesView`
-is a class-based view that handles DataTables' filtering/ordering/searching
-protocol for you — define a `columns` tuple of `(model_field, render_template)`
-pairs and point the table's `ajax.url` at it, rather than hand-rolling
-pagination.
+For server-side tables, point the table's `ajax.url` at a
+`DataTablesView` rather than hand-rolling pagination; see
+`allianceauth-framework-helpers`.
 
 Two other shared partials are worth reusing rather than re-inventing: the
 dashboard-widget title convention already covered in §6

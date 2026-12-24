@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-packaging",
+  "description": "The infrastructure around an AllianceAuth plugin's code: flit pyproject, testauth/runtests/tox, pre-commit, releases, and CI on GitHub Actions or GitLab CI.",
+  "version": "1.0.0"
+}

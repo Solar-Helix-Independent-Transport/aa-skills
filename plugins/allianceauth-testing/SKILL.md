@@ -15,6 +15,10 @@ these fixtures correctly and cheaply (without needing real ESI data), and
 `NoSocketsTestCase` exists to catch the other common failure mode: a test that
 accidentally performs a real network call instead of hitting a mock.
 
+Related skills:
+- the test harness (`runtests.py`, `testauth/`, tox, CI): `allianceauth-packaging`
+- the models `AuthUtils` builds: `allianceauth-eve-models`, `allianceauth-permissions`
+
 ## 1. `NoSocketsTestCase` - blocking real network calls
 
 `allianceauth.utils.testing.NoSocketsTestCase` (`allianceauth/utils/testing.py`)
@@ -293,12 +297,11 @@ Both conventions appear across AA itself: a single `tests.py` for a small app
 (`test_models.py`, `test_views.py`, `test_managers.py`, `test_signals.py`) for
 a larger one (`authentication`, `groupmanagement`, `eveonline`, `srp`,
 `services`). Switch to the package form once a single `tests.py` starts
-covering several unrelated things. The repo runs its suite via `runtests.py`
-at the root (a thin wrapper that inserts `test` as the first `manage.py`
-argument) - `python runtests.py allianceauth.yourapp` for one app, or via
-`tox` (`coverage run runtests.py -v 2 --debug-mode` against
-`tests.settings_all`/`tests.settings_core`) for the full matrix; there's no
-pytest runner in this repo, just Django's own test runner.
+covering several unrelated things. Tests run on Django's own test runner
+(no pytest), through a root `runtests.py` wrapper:
+`python runtests.py yourapp -v 2` for the app, or a dotted path for one
+module or class. The `testauth/` settings, `runtests.py` and the tox matrix
+that drive this are covered by `allianceauth-packaging`.
 
 ## Gotchas worth knowing
 

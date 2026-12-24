@@ -15,6 +15,11 @@ CCP changes an endpoint shape. This skill covers the real field names,
 relationships, and helper functions so you don't have to rediscover them by
 reading `models.py` every time.
 
+Related skills:
+- `None`-safe lookups (main character, all owned characters, user behind a
+  character, the sentinel user): `allianceauth-framework-helpers`
+- creating test users with main characters: `allianceauth-testing`
+
 ## 1. The model chain: character -> corp -> alliance -> faction
 
 All four live in `allianceauth.eveonline.models`. `EveCharacter` does **not**
@@ -79,9 +84,14 @@ It is genuinely nullable in the schema, not just in theory:
   the current main is deleted (e.g. an admin removes ownership, or the SSO
   owner hash changes and the old ownership record is purged).
 
-Access it as `request.user.profile.main_character` (the `profile`
-`related_name` comes from `UserProfile.user`). Real core-AA code guards it
-both ways depending on context:
+For plain lookups, use the `allianceauth.framework.api.user` helpers
+(`get_main_character_from_user`, `get_main_character_name_from_user`,
+`get_all_characters_from_user`): they accept `None` users and return `None`
+instead of raising, so you don't need the guards below (see
+`allianceauth-framework-helpers`). The raw attribute is
+`request.user.profile.main_character` (the `profile` `related_name` comes from
+`UserProfile.user`). Real core-AA code guards it both ways depending on
+context:
 
 ```python
 # allianceauth/timerboard/views.py — public/anonymous-reachable path, guards explicitly
@@ -248,8 +258,8 @@ in no alliance rather than raising.
   produce it. Inside a normal hooked-in AA view it's usually safe (the
   `main_character_required` decorator applied by `UrlHook` already filtered
   those users out), but anywhere else — dashboards, signal handlers, admin
-  code, management commands, template tags — guard it explicitly, following
-  the `dashboard_timers` pattern (`try`/`except (X.DoesNotExist, AttributeError)`).
+  code, management commands, template tags — go through
+  `get_main_character_from_user()` and handle its `None` return.
 - **`EveCharacter.corporation` / `.alliance` / `.faction` are live lookups
   by ID, not cached relations**, and can raise `DoesNotExist` if that corp/
   alliance/faction was never pulled in from ESI (this can genuinely happen —
