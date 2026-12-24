@@ -10,6 +10,10 @@ third-party API. Celery is AA's mechanism for all of this, and every app
 follows the same conventions so that tasks show up consistently in the
 site's Celery monitoring and logs regardless of which app they came from.
 
+Related skills:
+- distributed locks and cross-worker counters on Redis: `allianceauth-framework-helpers`
+- ESI calls, their error limit and `rate_limited_task`: `django-esi`
+
 ## 1. Structuring a Celery task
 
 Every AA app follows the same layout, spelled out in AA's own Celery FAQ
@@ -306,6 +310,10 @@ def send_webhook(self, url: str, payload: dict) -> None:
   for per-user sync tasks (see `discourse.tasks.update_groups` and
   `teamspeak3.tasks.update_groups`) where a duplicate queued run would just
   race the first one. It's not needed for stateless one-shot tasks.
+  Choosing a coordination tool: `QueueOnce` de-duplicates a *task*; a Redis
+  lock (`get_redis_client().lock(...)`, see `allianceauth-framework-helpers`)
+  guards a *critical section* shared by different tasks or views; a cache
+  cooldown (§4) backs off from an *external API*.
 - **`priority=` needs `apply_async()`, not `delay()`.** AA reserves priority 0
   for core, uses 5 as the default, and asks apps not to reach for 1-4 without
   good reason - a flood of high-priority app tasks starves everyone else's

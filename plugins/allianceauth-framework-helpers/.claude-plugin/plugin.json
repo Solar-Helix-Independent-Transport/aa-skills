@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-framework-helpers",
+  "description": "AllianceAuth's ready-made helpers for apps: framework.api user/character lookups, notify, get_redis_client and ItemCounter, django-solo configuration, DataTablesView, and StartupCommand.",
+  "version": "1.0.0"
+}

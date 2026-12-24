@@ -1,0 +1,5 @@
+{
+  "name": "allianceauth-react",
+  "description": "How to add a Vite + React + TypeScript app to an AllianceAuth plugin for rich client-side pages: committed builds in the app's static dir, manifest loading from Django, typed ninja API client, lint/test, and CI checks.",
+  "version": "1.0.0"
+}

@@ -1,5 +1,5 @@
 {
   "name": "django-esi",
   "description": "How to use django-esi to call EVE Online's ESI API from an AllianceAuth plugin app.",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

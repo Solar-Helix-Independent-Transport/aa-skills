@@ -14,6 +14,36 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   permission decorators, replies and long output, import-guarded
   `send_message`, views/files and `run_task_function`, the async ORM,
   packaging/site setup, and testing.
+- **`allianceauth-packaging`** — The infrastructure around an AA plugin's
+  code: choosing the Python/Django support matrix from the targeted
+  AllianceAuth release (and confirming it with the user), flit
+  `pyproject.toml` and version source, the testauth/runtests/tox
+  test harness, pre-commit (with isort)/flake8/editorconfig config, release
+  checklist, and CI on GitHub Actions *or* GitLab CI (Redis,
+  MySQL/MariaDB, tag-gated build, PyPI publishing).
+- **`allianceauth-react`** — Vite + React + TypeScript apps inside AA plugins,
+  for pages that need more than Django templates: layout and toolchain,
+  manifest build committed into the app's static dir, loading it from a
+  Django template, typed openapi-fetch client for the ninja API, Makefile,
+  pre-commit/CI checks, and schema-drift and stale-build checks.
+- **`allianceauth-framework-helpers`** — AllianceAuth's ready-made helpers
+  for apps: `framework.api` user/character lookups and the sentinel user,
+  `notify`, `get_redis_client` locks and `ItemCounter`, django-solo
+  admin-editable configuration, server-side `DataTablesView`, and
+  `StartupCommand`.
+
+### Changed
+
+- **`django-esi` 1.1.0** — `__init__.py` metadata uses `__title__`/`__url__`
+  (matching `allianceauth-packaging`); related-skills links.
+- **`allianceauth-eve-models` 1.1.0** — main-character lookups point to the
+  `None`-safe `framework.api` helpers; related-skills links.
+- **`allianceauth-testing` 1.1.0** — running tests describes a plugin's
+  `runtests.py` and defers the harness to `allianceauth-packaging`.
+- **`allianceauth-app-dev` 1.1.0** — `DataTablesView` and runtime (django-solo)
+  config defer to `allianceauth-framework-helpers`; related-skills links.
+- **`allianceauth-tasks` 1.1.0** — when to use `QueueOnce`, a Redis lock, or a
+  cache cooldown; related-skills links.
 - **`allianceauth-smart-filters`** — Writing smart filters for Secure Groups and
   Auth Reports through the `secure_group_filters` hook, based on corptools'
   filter framework. Covers the shared contract (`audit_filter`,
