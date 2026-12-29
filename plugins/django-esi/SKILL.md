@@ -14,6 +14,18 @@ Related skills:
 - the `__init__.py` metadata and pinning `django-esi` in `pyproject.toml`: `allianceauth-packaging`
 - Celery tasks, QueueOnce and periodic schedules around ESI calls: `allianceauth-tasks`
 
+`(django-esi X.Y+)` marks the first django-esi release with a feature, followed
+by the first AllianceAuth release that guarantees it. Pin either one to at least
+that version. Unmarked features work on django-esi 9.0 and later, so on every
+AA 5 release.
+
+| AllianceAuth | Requires django-esi |
+| --- | --- |
+| 5.0.0 | 9.0 |
+| 5.1.0 | 9.3 |
+| 5.1.2 | 9.4 |
+| 5.5.0 | 10.0 |
+
 ## 1. Set up a client provider (once per app)
 
 Convention: declare identifying constants in the app's `__init__.py`, then build
@@ -139,7 +151,9 @@ loop:
 - `get_expired()` — tokens whose access token has passed
   `ESI_TOKEN_VALID_DURATION` (default 1170s).
 - `bulk_refresh()` — refreshes every refreshable token in the queryset,
-  deleting any that fail to refresh or can't be refreshed at all.
+  deleting any that fail to refresh or can't be refreshed at all. If EVE SSO is
+  down, it stops early, keeps the remaining tokens for next time and leaves them
+  out of the returned queryset (django-esi 10.0+, AA 5.5+).
 - `require_valid()` — the composed version: refreshes what's expired, drops
   whatever dies in the process, and returns what's left as still-good tokens.
 
@@ -188,7 +202,7 @@ For Celery tasks, prefer the built-in decorators over hand-rolled retry logic:
 Both of those are *reactive* — they respond to ESI telling you that you already
 hit a limit. To *proactively* keep a task under a ceiling of your own choosing
 before ESI ever complains, use `esi.decorators.rate_limited_task(rate,
-keys=None)` instead — a self-imposed Celery task throttle, unrelated to ESI's
+keys=None)` (django-esi 9.6+, AA 5.5+) instead — a self-imposed Celery task throttle, unrelated to ESI's
 error limit:
 
 ```python
@@ -254,7 +268,7 @@ timeouts, whether responses are cached at all — has a sane default in
 - Passing `token=` to an operation on a public endpoint (no `security`
   requirement in the spec) raises `ValueError("Token provided on public
   endpoint")` from `_extract_token_param()` — but only when `DEBUG=False`.
-  With `DEBUG=True` that check is skipped ("Don't throw in debug for ESI Test
+  With `DEBUG=True` that check is skipped (django-esi 9.2+, AA 5.1+; "Don't throw in debug for ESI Test
   Purposes") and the token is attached and used normally, so the bug is
   invisible in local dev and only surfaces once you deploy. Check the
   operation's security requirements before assuming a token is needed. If you

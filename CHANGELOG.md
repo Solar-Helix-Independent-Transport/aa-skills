@@ -20,6 +20,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **`allianceauth-tasks`** (1.1.1) — Task examples are fully type-hinted
   (`self: "Task"` with the celery-types snippet) and cross-reference
   `allianceauth-code-quality`.
+- **`allianceauth-tasks`** (1.1.2) — Running long-lived processes as
+  management commands, with the ORM in asyncio and recycled connections.
+- **`allianceauth-eve-models`** (1.1.1) — Features newer than AA 5.0.0 are marked
+  with their first release; `everef` corrected to item type links only.
+- **`django-esi`** (1.1.1) — Features newer than django-esi 9.0 are marked with the
+  django-esi and AA releases they need, with a table of the django-esi version each
+  AA release requires; `bulk_refresh()` behaviour when EVE SSO is down.
+- **`allianceauth-packaging`** (1.0.1) — Raising the `allianceauth` and `django-esi`
+  lower bounds to match the version markers of the features used.
 
 ## [2.0.0] - 2026-12-24
 

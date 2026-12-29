@@ -30,7 +30,7 @@ A plugin's supported Python and Django versions should **match the AllianceAuth 
 
 | Value | Where it goes |
 | --- | --- |
-| AA major `N` | `allianceauth>=N,<N+1` in `dependencies`; `testauth/settingsAA<N>.py`; the tox `DJANGO_SETTINGS_MODULE` |
+| AA major `N` | `allianceauth>=N,<N+1` in `dependencies` (raise the lower bound for newer features, §2); `testauth/settingsAA<N>.py`; the tox `DJANGO_SETTINGS_MODULE` |
 | Python range | `requires-python` (the same bounds as AA); one `Programming Language :: Python :: 3.x` classifier per version; tox `env_list`; the CI test jobs; `default_language_version` in pre-commit (the minimum) |
 | Minimum Python | `pyupgrade --py3XY-plus` |
 | Django version | the `Framework :: Django :: X.Y` classifier; the tox factor (`djangoXY`); `django-upgrade` / `djade` `--target-version=X.Y` |
@@ -125,6 +125,8 @@ ignore = [ "E203", "E231", "E501", "W503" ]
 - **Build backend:** flit. `dynamic = ["description", "version"]` reads both from `yourapp/__init__.py`: the module docstring becomes the description, and `__version__` becomes the version. `flit build` ships everything inside the module directory (templates, static, migrations, locale) with no `MANIFEST.in`.
 - **Pins:**
   - `allianceauth>=N,<N+1` for the targeted major (§0)
+  - Raise that lower bound to the newest AA feature the plugin uses. The AllianceAuth skills mark a feature's first release as `(AA X.Y+)`, so using one marked `(AA 5.1.4+)` means `allianceauth>=5.1.4,<6`. Unmarked features work on every AA 5 release.
+  - Do the same for `django-esi`: a feature marked `(django-esi 9.6+, AA 5.5+)` needs either `django-esi>=9.6` or `allianceauth>=5.5,<6`.
   - Pin another library's major only where you import it directly.
   - Add optional integrations as named extras (`optional-dependencies.discordbot = [...]`), not as hard dependencies.
 - **Python and Django:** use the same `requires-python` bounds and classifiers as the targeted AA (§0). Don't claim a version AA itself doesn't support.

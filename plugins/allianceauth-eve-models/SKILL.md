@@ -20,6 +20,10 @@ Related skills:
   character, the sentinel user): `allianceauth-framework-helpers`
 - creating test users with main characters: `allianceauth-testing`
 
+`(AA X.Y+)` marks the first AllianceAuth release with a feature: raise your
+app's `allianceauth>=` pin to the highest one you use. Unmarked features work on
+every AA 5 release.
+
 ## 1. The model chain: character -> corp -> alliance -> faction
 
 All four live in `allianceauth.eveonline.models`. `EveCharacter` does **not**
@@ -48,28 +52,31 @@ character.faction             # EveFactionInfo or None, same pattern as alliance
 
 `EveCorporationInfo.alliance` and `EveCorporationInfo.faction` **are** real
 `ForeignKey`s (`on_delete=models.SET_NULL`), and `EveAllianceInfo.faction` is
-too. So going *up* the chain from a corp/alliance row is a normal relation;
+too (both `.faction` relations: AA 5.1+). So going *up* the chain from a corp/alliance row is a normal relation;
 going *up* from `EveCharacter` is a manual lookup by ID that can raise
 `DoesNotExist`. Prefer the cached `character.corporation_name` /
 `character.alliance_name` / `character.faction_name` fields when you just
 need a display string and want to avoid an extra query or a `DoesNotExist`
 you have to handle.
 
-`EveFactionInfo.corporation` / `.militia_corporation` are soft FKs the same
+`EveFactionInfo.corporation` / `.militia_corporation` (AA 5.1+) are soft FKs the same
 way, resolved from `corporation_id` / `militia_corporation_id` — the
 Corp<->Faction relation is circular so it can't be a real reverse FK either.
 
 Every one of the four models refreshes itself from ESI via an instance
-method — `character.update_character()` (affiliation only, 1hr ESI cache),
-`character.update_character_other()` (bio/name/etc, 24hr cache),
+method — `character.update_character()` (affiliation only from AA 5.1.4, 1hr
+ESI cache; earlier releases refresh the whole character),
+`character.update_character_other()` (AA 5.1.4+; bio/name/etc, 24hr cache),
 `corp.update_corporation()`, `alliance.update_alliance()` — plus
-`EveFactionInfo.objects.update_factions()` at the manager level. Rows are
+`EveFactionInfo.objects.update_factions()` (AA 5.1+) at the manager level. Rows are
 first created via `EveCharacterManager.create_character(character_id)` /
 `EveCorporationManager.create_corporation(...)` /
-`get_or_create_esi(...)` on the corp/alliance/faction managers, which call out
+`get_or_create_esi(...)` (AA 5.1+) on the corp/alliance/faction managers, which call out
 to ESI to populate the row. Don't hand-roll ESI calls to populate these
 models yourself — use the existing manager/instance methods, which also keep
-`last_updated*` timestamps and the cached name/ticker fields in sync.
+the timestamps and the cached name/ticker fields in sync. The timestamp is
+`last_updated`, except on `EveCharacter`, which has `last_updated_affiliations`
+and `last_updated_other` instead (AA 5.1.4+).
 
 ## 2. `UserProfile.main_character` — and why it can be `None`
 
@@ -210,10 +217,11 @@ eveimageserver.type_render_url(type_id, size=512)  # ship/item render
 `ValueError` otherwise — the template filters below catch that and return
 `''` instead).
 
-**External profile links** — `dotlan`, `evewho`, `zkillboard`, `everef`
+**External profile links** — `dotlan`, `evewho` and `zkillboard`
 modules, each with `character_url`/`corporation_url`/`alliance_url` (dotlan
 takes names, the others take IDs; dotlan also has `region_url`/
-`solar_system_url`, zkillboard has those too):
+`solar_system_url`, zkillboard has those too). `everef` (AA 5.1+) covers item
+types only, with `type_url(type_id)`:
 
 ```python
 from allianceauth.eveonline.evelinks import dotlan, evewho, zkillboard
@@ -238,7 +246,7 @@ whichever you have on hand in the template, both work:
 <a href="{{ character|zkillboard_character_url }}">zKillboard</a>
 <a href="{{ character|evewho_character_url }}">EveWho</a>
 <a href="{{ corp|dotlan_corporation_url }}">Dotlan</a>
-<a href="{{ some_type_id|everef_type_url }}">EveRef</a>
+<a href="{{ some_type_id|everef_type_url }}">EveRef</a>  {# AA 5.1+ #}
 ```
 
 Every filter returns `''` (not an error, not `None`) when given `None` or an
@@ -266,7 +274,7 @@ in no alliance rather than raising.
   nothing guarantees every corp a character has ever been in got created
   locally). Prefer the cached `*_name`/`*_ticker` fields on `EveCharacter`
   itself when you only need a display string.
-- **New characters default to Doomheim (`corporation_id=1000001`)**, AA's
+- **New characters default to Doomheim (`corporation_id=1000001`)** (AA 5.1+), AA's
   placeholder for "biomassed"/deleted characters — `EveCharacter.corporation_id`
   is `blank=False, null=False` with that as the default, and
   `EveCharacter.is_biomassed` checks against it. `update_character()` and

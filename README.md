@@ -83,4 +83,9 @@ plugins from the updated local files.
 | [`allianceauth-smart-filters`](plugins/allianceauth-smart-filters/SKILL.md) | Writing smart filters that work in both Secure Groups and Auth Reports: bulk checks, no-data handling, character scoping, registration, and testing. |
 | [`allianceauth-code-quality`](plugins/allianceauth-code-quality/SKILL.md) | The polish/review pass: backwards-compatible lazy imports (`__lazy_modules__`), type hints everywhere including Celery tasks, IDE support, memory/performance habits, and Django ORM optimizations. |
 
+Features that arrived after AllianceAuth 5.0.0 are marked with their first release, e.g. `(AA 5.1.4+)`, so agents can
+pin `allianceauth` correctly. Unmarked features work on every AA 5 release. Features newer than
+django-esi 9.0 are marked with both versions, e.g. `(django-esi 9.6+, AA 5.5+)`, where the AA version is the first to
+require that django-esi. Add the marker when documenting a newer feature.
+
 Each plugin is a single `SKILL.md` — no bundled scripts or assets, just a focused reference document.
